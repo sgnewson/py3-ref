@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Py3 Ref — Python 3.10+ Interview & Contest Reference</title>
+  <title>Py3 Ref — Python 3.10+ Interview &amp; Contest Reference</title>
   <style>
     /* =====================================================================
        DESIGN TOKENS & THEME VARIABLES (Zero External Dependencies)
@@ -90,10 +90,1406 @@
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* ... rest of the full original HTML continues here in the actual call ... */
+    /* =====================================================================
+       BASE & RESET
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 14px; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    /* =====================================================================
+       STICKY HEADER & CONTROLS
+       ===================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-main);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 10px 14px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+    .brand-text p {
+      margin: 0;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 68px 7px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-input);
+      color: var(--text-strong);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .search-actions {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .kbd-hint, .clear-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+    .clear-btn {
+      cursor: pointer;
+      display: none;
+    }
+    .clear-btn:hover { color: var(--text-strong); border-color: var(--border-focus); }
+
+    /* Right Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .match-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-main);
+      color: var(--text-muted);
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--border-focus); color: var(--text-strong); }
+
+    /* Category Pills */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--bg-pill);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .cat-pill:hover { background: var(--bg-pill-hover); color: var(--text-strong); }
+    .cat-pill.active {
+      background: var(--bg-pill-active);
+      color: var(--text-pill-active);
+    }
+
+    /* =====================================================================
+       MAIN MASONRY GRID & CARDS
+       ===================================================================== */
+    .main {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+    }
+    .grid {
+      column-count: 1;
+      column-gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .grid { column-count: 2; }
+    }
+    @media (min-width: 1280px) {
+      .grid { column-count: 3; }
+    }
+
+    .card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-top-width: 2.5px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      background: var(--bg-card-hdr);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-input);
+      color: var(--text-dim);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    /* Individual Snippet Row */
+    .row {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-subtle);
+      transition: background 0.12s ease;
+    }
+    .row:first-child { border-top: none; }
+    .row:hover { background: var(--bg-row-hover); }
+
+    .code-box {
+      position: relative;
+      border-radius: 7px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-code);
+      padding: 6px 9px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .code-box:hover { border-color: var(--border-focus); }
+    .code-box pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+      color: var(--text-main);
+      tab-size: 4;
+    }
+    .copy-hint {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      color: var(--text-muted);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+    .code-box:hover .copy-hint { opacity: 1; }
+
+    .note {
+      margin: 5px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+    .alias-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .alias-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--alias-bg);
+      color: var(--alias-text);
+      border: 1px solid var(--alias-border);
+    }
+
+    /* Syntax Tokens */
+    .tok-kw  { color: var(--tok-kw); font-weight: 500; }
+    .tok-bi  { color: var(--tok-bi); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-dec { color: var(--tok-dec); }
+
+    mark.hl {
+      background: var(--hl-bg);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
+      box-shadow: 0 0 0 1px var(--hl-ring);
+    }
+
+    /* Empty State */
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 48px 16px;
+    }
+    .empty-card {
+      display: inline-block;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+    }
+    .empty-card h2 { margin: 0 0 6px; font-size: 15px; color: var(--text-strong); }
+    .empty-card p { margin: 0 0 14px; font-size: 12px; color: var(--text-muted); }
+    .reset-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #0284c7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #0369a1; }
+
+    /* Footer */
+    .footer {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0284c7;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      animation: toastFade 1.3s ease forwards;
+    }
+    @keyframes toastFade {
+      0%   { opacity: 0; transform: translateY(6px) scale(0.96); }
+      15%  { opacity: 1; transform: translateY(0) scale(1); }
+      85%  { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-4px) scale(0.96); }
+    }
+
+    @media (max-width: 560px) {
+      .brand-text { display: none; }
+    }
   </style>
 </head>
 <body>
-  <!-- Full body and script from the original file -->
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-icon">Py3</div>
+          <div class="brand-text">
+            <h1>Python 3.10+ Reference</h1>
+            <p>Syntax &amp; Stdlib · Interview &amp; Contest</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Fuzzy filter: array, dict, sort, len, read file, patch, heap, bisect, memo, regex..."
+          />
+          <div class="search-actions">
+            <button id="clearBtn" class="clear-btn" type="button" title="Clear (Esc)">Esc</button>
+            <kbd id="slashHint" class="kbd-hint">/</kbd>
+          </div>
+        </div>
+
+        <div class="controls">
+          <span id="matchCount" class="match-badge">0 / 0</span>
+          <button id="themeToggle" class="theme-btn" type="button" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="catBar" class="cat-bar" role="tablist" aria-label="Categories"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div id="grid" class="grid"></div>
+
+    <div id="emptyState" class="empty">
+      <div class="empty-card">
+        <h2>No matching snippets</h2>
+        <p>Try terms like <code>dict</code>, <code>sort</code>, <code>read file</code>, <code>patch</code>, <code>heap</code>, or <code>bisect</code>.</p>
+        <button id="resetBtn" class="reset-btn" type="button">Reset Search &amp; Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Click any code block to copy · Press <code>/</code> to search · <code>Esc</code> to clear</span>
+    <span>Python 3.10+ · Zero-Dependency Single-File Reference</span>
+  </footer>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =======================================================================
+      // 1. CATEGORIES & REFERENCE DATA
+      // =======================================================================
+      const CATEGORIES = [
+        { id: "all",         label: "All" },
+        { id: "core",        label: "Core & Types" },
+        { id: "lists",       label: "Lists & Slicing" },
+        { id: "strings",     label: "Strings" },
+        { id: "dicts",       label: "Dicts & Sets" },
+        { id: "sort",        label: "Sorting & Bisect" },
+        { id: "queues",      label: "Stacks/Queues/Heaps" },
+        { id: "collections", label: "Collections & Itertools" },
+        { id: "math",        label: "Math & Bits" },
+        { id: "io",          label: "File & Fast I/O" },
+        { id: "http",        label: "HTTP & JSON" },
+        { id: "gotchas",     label: "Idioms & Gotchas" }
+      ];
+
+      const SECTIONS = [
+        {
+          id: "core",
+          category: "core",
+          title: "1. Core & Types",
+          badge: "Core",
+          accent: "#0ea5e9",
+          items: [
+            {
+              code: [
+                "# Falsy: False, None, 0, 0.0, \"\", [], {}, set()",
+                "a, b = b, a                    # tuple swap",
+                "first, *mid, last = seq        # starred unpack",
+                "if (n := len(arr)) > 0: ...    # walrus (3.8+)",
+                "res = x if cond else y         # inline ternary"
+              ].join("\n"),
+              note: "Booleans: True/False, null: None, short-circuit ops: and / or / not. len() is O(1).",
+              tags: ["bool", "truthy", "falsy", "none", "swap", "unpack", "walrus", "ternary", "len", "length", "size", "variable"]
+            },
+            {
+              code: [
+                "5 / 2          # 2.5 (true float division)",
+                "-5 // 2        # -3  (floors toward -inf)",
+                "int(-5 / 2)    # -2  (truncates toward 0)",
+                "divmod(7, 3)   # (2, 1) -> (quotient, rem)",
+                "2 ** 10        # 1024; arbitrary-precision int",
+                "inf, ninf = float(\"inf\"), float(\"-inf\")"
+              ].join("\n"),
+              note: "Ints never overflow 64-bit. Use int(a / b) when you need truncation toward zero on negatives.",
+              tags: ["division", "floor", "truncate", "divmod", "power", "inf", "infinity", "int", "float", "math"]
+            },
+            {
+              code: [
+                "for i in range(n - 1, -1, -1): ... # reverse",
+                "for i, v in enumerate(arr, start=0): ...",
+                "for a, b in zip(xs, ys, strict=False): ...",
+                "any(x > 0 for x in arr)            # O(1) mem",
+                "all(x > 0 for x in arr)            # short-circuits"
+              ].join("\n"),
+              note: "range(start, stop, step) is half-open [start, stop) with O(1) memory.",
+              tags: ["loop", "for", "range", "enumerate", "zip", "any", "all", "iter", "reverse"]
+            },
+            {
+              code: [
+                "match cmd.split():                 # 3.10+",
+                "    case [\"quit\"]: return",
+                "    case [\"go\", (\"N\" | \"S\") as d]: move(d)",
+                "    case [\"add\", x] if int(x) > 0: add(int(x))",
+                "    case _: handle_default()"
+              ].join("\n"),
+              note: "Structural pattern matching with destructuring, OR patterns, and guard clauses.",
+              tags: ["match", "case", "switch", "pattern", "control flow"]
+            },
+            {
+              code: [
+                "from dataclasses import dataclass",
+                "@dataclass(slots=True, frozen=True, order=True)",
+                "class Node:",
+                "    val: int",
+                "    name: str = \"\"",
+                "",
+                "# Scope inside nested functions:",
+                "def outer():",
+                "    cnt = 0",
+                "    def inc():",
+                "        nonlocal cnt  # rebind enclosing var",
+                "        cnt += 1      # use `global` for module var"
+              ].join("\n"),
+              note: "slots=True cuts memory; frozen=True makes instances hashable; order=True generates <, <=, >, >=.",
+              tags: ["class", "dataclass", "struct", "slots", "frozen", "nonlocal", "global", "scope", "def", "function"]
+            }
+          ]
+        },
+        {
+          id: "lists",
+          category: "lists",
+          title: "2. Lists & Slicing",
+          badge: "list",
+          accent: "#10b981",
+          items: [
+            {
+              code: [
+                "a = [0] * n                        # 1D O(n)",
+                "g = [[0] * c for _ in range(r)]    # 2D grid",
+                "# BAD: [[0] * c] * r shares row references!",
+                "len(a); a[-1]                      # O(1) end",
+                "a[start:stop:step]                 # O(k) copy",
+                "a[::-1]                            # reversed copy"
+              ].join("\n"),
+              note: "Dynamic array. Negative indices count from end; slicing never raises IndexError.",
+              tags: ["array", "list", "vector", "grid", "2d", "matrix", "slice", "len", "length", "size", "reverse"]
+            },
+            {
+              code: [
+                "a.append(x)        # O(1) amortized",
+                "a.pop()            # O(1) from end",
+                "a.extend(b)        # O(len(b)) in-place",
+                "a.insert(i, x)     # O(n) shifts right",
+                "a.pop(0)           # O(n) -> use deque!",
+                "del a[l:r]         # O(n) slice delete"
+              ].join("\n"),
+              note: "Avoid insert(0) / pop(0) in loops; use collections.deque for O(1) head operations.",
+              tags: ["array", "list", "append", "pop", "extend", "insert", "delete", "del", "remove", "push"]
+            },
+            {
+              code: [
+                "[x * 2 for x in a if x > 0]        # list comp",
+                "[v for row in grid for v in row]   # flatten 2D",
+                "import copy",
+                "b = a[:]                           # shallow copy",
+                "c = copy.deepcopy(a)               # deep copy"
+              ].join("\n"),
+              note: "Shallow copy (a[:] or a.copy()) shares nested mutable objects; deepcopy duplicates recursively.",
+              tags: ["array", "list", "comprehension", "flatten", "copy", "shallow", "deepcopy"]
+            }
+          ]
+        },
+        {
+          id: "strings",
+          category: "strings",
+          title: "3. Strings & Regex",
+          badge: "str / re",
+          accent: "#ec4899",
+          items: [
+            {
+              code: [
+                "len(s); \"\".join(parts)            # O(n) concat",
+                "s.split()                          # whitespace",
+                "s.split(\",\")                       # exact delim",
+                "s.rsplit(\"/\", 1)                  # split from right",
+                "s.splitlines()                     # drops \\n/\\r\\n",
+                "s.strip(); s.lstrip(); s.rstrip()"
+              ].join("\n"),
+              note: "Strings are immutable. Never build strings with += in a loop (O(n^2)); collect in a list + join().",
+              tags: ["string", "str", "len", "length", "size", "join", "split", "rsplit", "splitlines", "strip", "trim"]
+            },
+            {
+              code: [
+                "f\"{x:.2f}\"                         # 2 decimals",
+                "f\"{n:08b}\"; f\"{n:x}\"               # bin / hex",
+                "f\"{x=}\"                            # debug: x=42",
+                "ord(\"a\")                           # 97 (char->int)",
+                "chr(97)                            # \"a\" (int->char)"
+              ].join("\n"),
+              note: "Predicates: s.isalpha(), s.isdigit(), s.isalnum(), s.islower(), s.isupper().",
+              tags: ["string", "str", "fstring", "format", "ord", "chr", "ascii", "char", "isalpha", "isdigit", "isalnum"]
+            },
+            {
+              code: [
+                "s.find(sub)                        # -1 if missing",
+                "s.index(sub)                       # ValueError if missing",
+                "s.startswith(p); s.endswith(p)",
+                "s.replace(old, new, count=-1)      # new str",
+                "tbl = str.maketrans(\"ab\", \"12\", \" \")",
+                "s.translate(tbl)                   # fast char map/del"
+              ].join("\n"),
+              note: "str.translate is C-speed for bulk character replacement or stripping.",
+              tags: ["string", "str", "find", "index", "startswith", "endswith", "replace", "translate", "maketrans"]
+            },
+            {
+              code: [
+                "import re",
+                "m = re.search(r\"\\d+\", s)          # anywhere",
+                "if m: m.group(0), m.span()",
+                "re.findall(r\"\\w+\", s)             # all matches",
+                "re.sub(r\"\\s+\", \" \", s)            # replace"
+              ].join("\n"),
+              note: "Use raw strings r\"...\". re.match() only checks index 0; re.compile() caches hot patterns.",
+              tags: ["regex", "re", "regexp", "search", "findall", "sub", "match", "pattern", "string"]
+            }
+          ]
+        },
+        {
+          id: "dicts",
+          category: "dicts",
+          title: "4. Dicts & Sets",
+          badge: "dict / set",
+          accent: "#14b8a6",
+          items: [
+            {
+              code: [
+                "d = {\"a\": 1}; len(d); k in d       # O(1) avg",
+                "d.get(k, 0)                        # safe default",
+                "d.setdefault(k, []).append(v)      # init if absent",
+                "d.pop(k, None)                     # safe delete",
+                "merged = d1 | d2                   # new dict (3.9+)",
+                "{k: v for k, v in d.items() if v > 0}"
+              ].join("\n"),
+              note: "Insertion order is guaranteed (3.7+). Views: d.items(), d.keys(), d.values().",
+              tags: ["dict", "map", "hashmap", "hash", "len", "length", "size", "get", "setdefault", "pop", "merge", "items", "keys", "values", "comprehension"]
+            },
+            {
+              code: [
+                "s = set(); len(s); x in s          # O(1) avg",
+                "s.add(x); s.discard(x)             # no KeyError",
+                "s.remove(x)                        # raises KeyError",
+                "a | b; a & b; a - b; a ^ b         # union/int/diff/xor",
+                "fs = frozenset(s)                  # hashable set"
+              ].join("\n"),
+              note: "{} is an empty dict, NOT a set—use set(). frozenset can be used as a dict key or in another set.",
+              tags: ["set", "hashset", "frozenset", "len", "length", "size", "add", "discard", "remove", "union", "intersection", "diff", "xor"]
+            }
+          ]
+        },
+        {
+          id: "sort",
+          category: "sort",
+          title: "5. Sorting & Bisect",
+          badge: "sort / bisect",
+          accent: "#8b5cf6",
+          items: [
+            {
+              code: [
+                "a.sort()                           # in-place -> None",
+                "b = sorted(a, reverse=True)        # new list",
+                "a.sort(key=lambda x: (x[0], -x[1]))# multi-key",
+                "from functools import cmp_to_key",
+                "a.sort(key=cmp_to_key(lambda x, y: -1 if x+y > y+x else 1))"
+              ].join("\n"),
+              note: "Timsort: O(n log n) worst, O(n) nearly-sorted, stable. .sort() returns None.",
+              tags: ["sort", "sorted", "timsort", "reverse", "key", "lambda", "cmp_to_key", "comparator", "array", "list"]
+            },
+            {
+              code: [
+                "import bisect",
+                "# Sequence MUST be sorted!",
+                "i = bisect.bisect_left(a, x)       # first idx >= x",
+                "j = bisect.bisect_right(a, x)      # first idx >  x",
+                "bisect.insort(a, x)                # O(n) insert"
+              ].join("\n"),
+              note: "O(log n) binary search (lower_bound / upper_bound). Supports key= in Python 3.10+.",
+              tags: ["bisect", "binary search", "bisect_left", "bisect_right", "insort", "lower_bound", "upper_bound", "search"]
+            }
+          ]
+        },
+        {
+          id: "queues",
+          category: "queues",
+          title: "6. Stacks, Queues & Heaps",
+          badge: "deque / heapq",
+          accent: "#06b6d4",
+          items: [
+            {
+              code: [
+                "# Stack (LIFO): plain list",
+                "stk = []; stk.append(x); stk.pop() # O(1)",
+                "",
+                "# Queue / Deque (FIFO / Sliding Window)",
+                "from collections import deque",
+                "q = deque([start], maxlen=None)",
+                "q.append(x); q.appendleft(x)       # O(1)",
+                "q.pop();     q.popleft()           # O(1)"
+              ].join("\n"),
+              note: "deque gives O(1) ops at both ends; maxlen auto-evicts oldest elements.",
+              tags: ["stack", "queue", "deque", "lifo", "fifo", "bfs", "appendleft", "popleft", "maxlen", "sliding window"]
+            },
+            {
+              code: [
+                "import heapq                       # MIN-HEAP ONLY",
+                "heapq.heapify(h)                   # O(n) in-place",
+                "heapq.heappush(h, x)               # O(log n)",
+                "top = heapq.heappop(h)             # O(log n)",
+                "val = heapq.heappushpop(h, x)      # faster push+pop",
+                "peek = h[0]                        # O(1)",
+                "heapq.nlargest(k, a); heapq.nsmallest(k, a)"
+              ].join("\n"),
+              note: "Operates directly on a plain list. O(n) heapify is faster than n pushes.",
+              tags: ["heap", "heapq", "priority queue", "pq", "minheap", "heapify", "heappush", "heappop", "heappushpop", "nlargest", "nsmallest", "dijkstra"]
+            },
+            {
+              code: [
+                "# Max-heap: negate numeric priorities",
+                "heapq.heappush(h, -x)",
+                "max_val = -heapq.heappop(h)",
+                "",
+                "# Tie-breaker for unorderable payloads:",
+                "heapq.heappush(h, (prio, unique_id, node))"
+              ].join("\n"),
+              note: "Tuple comparison stops at unique_id on equal prio, preventing TypeError on custom objects.",
+              tags: ["heap", "heapq", "maxheap", "priority queue", "pq", "negate", "tiebreaker"]
+            }
+          ]
+        },
+        {
+          id: "collections",
+          category: "collections",
+          title: "7. Collections & Itertools",
+          badge: "stdlib",
+          accent: "#6366f1",
+          items: [
+            {
+              code: [
+                "from collections import Counter, defaultdict",
+                "cnt = Counter(arr)                 # O(n) freq map",
+                "cnt.most_common(k)                 # top-k [(v, c)]",
+                "c1 + c2; c1 - c2; c1 & c2          # multiset ops",
+                "g = defaultdict(list)              # adj list",
+                "counts = defaultdict(int); seen = defaultdict(set)"
+              ].join("\n"),
+              note: "Counter[missing] returns 0 without inserting the key. defaultdict auto-initializes on access.",
+              tags: ["counter", "defaultdict", "collections", "frequency", "most_common", "dict", "graph", "multiset"]
+            },
+            {
+              code: [
+                "from functools import cache, lru_cache",
+                "import sys",
+                "sys.setrecursionlimit(10**6)       # default 1000",
+                "",
+                "@cache                             # unbounded (3.9+)",
+                "def dp(i, j):",
+                "    return 0 if i == n else dp(i + 1, j)",
+                "dp.cache_clear()                   # free memory"
+              ].join("\n"),
+              note: "@cache is shorthand for @lru_cache(maxsize=None). All arguments must be hashable.",
+              tags: ["memo", "cache", "lru_cache", "dp", "recursion", "functools", "sys", "setrecursionlimit"]
+            },
+            {
+              code: [
+                "from itertools import (",
+                "    accumulate, product, permutations,",
+                "    combinations, groupby, chain, islice",
+                ")",
+                "pref = list(accumulate(a, initial=0)) # prefix sum",
+                "list(combinations(a, 2))              # nCr",
+                "list(permutations(a, 2))              # nPr",
+                "list(product(a, b))                   # cartesian",
+                "list(chain.from_iterable(nested))     # flatten",
+                "list(islice(it, k))                   # slice iter"
+              ].join("\n"),
+              note: "Lazy C-speed iterators. groupby(it) groups consecutive equal runs.",
+              tags: ["itertools", "accumulate", "prefix", "product", "permutations", "combinations", "groupby", "chain", "islice", "flatten"]
+            }
+          ]
+        },
+        {
+          id: "math",
+          category: "math",
+          title: "8. Math & Bits",
+          badge: "math / bits",
+          accent: "#f59e0b",
+          items: [
+            {
+              code: [
+                "import math",
+                "math.gcd(a, b); math.lcm(a, b)     # multi-arg 3.9+",
+                "math.isqrt(n)                      # exact int sqrt",
+                "math.comb(n, k); math.perm(n, k)",
+                "math.ceil(x); math.floor(x)",
+                "pow(base, exp, mod)                # O(log exp) mod",
+                "pow(a, -1, mod)                    # mod inverse (3.8+)"
+              ].join("\n"),
+              note: "math.isqrt avoids float precision loss on huge ints. pow(a, -1, mod) raises ValueError if gcd(a, mod) != 1.",
+              tags: ["math", "gcd", "lcm", "isqrt", "sqrt", "comb", "perm", "ceil", "floor", "pow", "mod", "modular"]
+            },
+            {
+              code: [
+                "# Bitwise: & (and), | (or), ^ (xor), ~ (not), <<, >>",
+                "x & (x - 1)                        # clear lowest set bit",
+                "x & -x                             # isolate lowest set bit",
+                "x.bit_count()                      # popcount (3.10+)",
+                "x.bit_length()                     # bits to represent x"
+              ].join("\n"),
+              note: "O(1) bitmask idioms for subset DP, power-of-two checks (x > 0 and x & (x-1) == 0), and Fenwick trees.",
+              tags: ["bit", "bitwise", "popcount", "bit_count", "bit_length", "xor", "mask", "lsb", "shift"]
+            }
+          ]
+        },
+        {
+          id: "io",
+          category: "io",
+          title: "9. File & Fast I/O",
+          badge: "I/O / pathlib",
+          accent: "#84cc16",
+          items: [
+            {
+              code: [
+                "with open(path, \"r\", encoding=\"utf-8\") as f:",
+                "    text = f.read()                # full string",
+                "    # lines = f.readlines()        # keeps \\n",
+                "    # for line in f: ...           # O(1) mem stream",
+                "",
+                "with open(out, \"w\", encoding=\"utf-8\") as f:",
+                "    f.write(\"line\\n\")              # \"a\" to append"
+              ].join("\n"),
+              note: "Context manager auto-closes file even on exception. Add \"b\" (\"rb\"/\"wb\") for binary.",
+              tags: ["io", "file", "read file", "write file", "open", "with", "readlines", "append"]
+            },
+            {
+              code: [
+                "from pathlib import Path",
+                "p = Path(\"data/in.txt\")",
+                "if p.exists():",
+                "    text = p.read_text(encoding=\"utf-8\")",
+                "Path(\"out.txt\").write_text(text, encoding=\"utf-8\")",
+                "py_files = list(Path(\".\").glob(\"**/*.py\"))"
+              ].join("\n"),
+              note: "pathlib.Path gives OS-independent path joining (p / \"sub\") and one-line file I/O.",
+              tags: ["io", "file", "read file", "write file", "path", "pathlib", "exists", "glob", "read_text", "write_text"]
+            },
+            {
+              code: [
+                "import sys",
+                "tokens = sys.stdin.read().split()  # fastest bulk",
+                "line = sys.stdin.readline().strip()",
+                "arr = list(map(int, sys.stdin.readline().split()))",
+                "sys.stdout.write(\"\\n\".join(out) + \"\\n\")"
+              ].join("\n"),
+              note: "Use sys.stdin.read().split() or sys.stdin.readline() instead of input() for large competitive I/O.",
+              tags: ["io", "stdin", "stdout", "fast io", "readline", "write", "input", "print", "sys"]
+            }
+          ]
+        },
+        {
+          id: "http",
+          category: "http",
+          title: "10. HTTP & JSON",
+          badge: "HTTP / JSON",
+          accent: "#f97316",
+          items: [
+            {
+              code: [
+                "import json",
+                "obj = json.loads(s)                # str -> obj",
+                "s = json.dumps(obj, indent=2)      # obj -> str",
+                "# File objects: json.load(f) / json.dump(obj, f)"
+              ].join("\n"),
+              note: "loads/dumps operate on strings (\"s\"); load/dump operate on open file objects.",
+              tags: ["json", "loads", "dumps", "load", "dump", "parse", "serialize"]
+            },
+            {
+              code: [
+                "# Stdlib only (zero external packages)",
+                "from urllib.request import Request, urlopen",
+                "from urllib.parse import urlencode",
+                "import json",
+                "qs = urlencode({\"q\": \"py\", \"page\": 1})",
+                "req = Request(",
+                "    f\"{url}?{qs}\",",
+                "    data=json.dumps({\"k\": \"v\"}).encode(),",
+                "    headers={\"Content-Type\": \"application/json\"},",
+                "    method=\"PATCH\"  # GET, POST, PUT, PATCH, DELETE",
+                ")",
+                "with urlopen(req, timeout=5) as r:",
+                "    status, data = r.status, json.loads(r.read())"
+              ].join("\n"),
+              note: "Zero-dependency HTTP for GET/POST/PUT/PATCH/DELETE with query params, headers, and JSON body.",
+              tags: ["http", "urllib", "get", "post", "patch", "put", "delete", "api", "rest", "json", "request", "urlopen", "headers", "params"]
+            },
+            {
+              code: [
+                "import requests",
+                "hdrs = {\"Authorization\": \"Bearer token\"}",
+                "r = requests.get(url, params={\"q\": 1}, headers=hdrs, timeout=5)",
+                "r.raise_for_status(); data = r.json()",
+                "requests.post(url, json={\"k\": \"v\"}, headers=hdrs, timeout=5)",
+                "requests.patch(url, json={\"k\": \"new\"}, timeout=5)",
+                "requests.put(url, json={\"k\": \"full\"}, timeout=5)",
+                "requests.delete(url, headers=hdrs, timeout=5)"
+              ].join("\n"),
+              note: "requests: json= auto-serializes and sets Content-Type. Always pass timeout= and check raise_for_status().",
+              tags: ["http", "requests", "get", "post", "patch", "put", "delete", "api", "rest", "json", "headers", "params", "status"]
+            }
+          ]
+        },
+        {
+          id: "gotchas",
+          category: "gotchas",
+          title: "11. Idioms & Gotchas",
+          badge: "Pitfalls",
+          accent: "#f43f5e",
+          items: [
+            {
+              code: [
+                "# BAD:  def f(acc=[]): acc.append(1)",
+                "# GOOD: default evaluated ONCE at def time",
+                "def f(acc: list[int] | None = None):",
+                "    if acc is None: acc = []",
+                "",
+                "# Late-binding closure in loops:",
+                "# BAD:  fns = [lambda: i for i in range(3)]  # all 2",
+                "fns = [lambda i=i: i for i in range(3)]      # 0,1,2"
+              ].join("\n"),
+              note: "Never use mutable default args. Bind loop variables via default args in lambdas/closures.",
+              tags: ["gotcha", "pitfall", "mutable", "default", "closure", "lambda", "scope", "bug"]
+            },
+            {
+              code: [
+                "x is None                          # identity check",
+                "x == y                             # value equality",
+                "0 <= x < n                         # chained compare",
+                "",
+                "for x in arr:",
+                "    if match(x): break",
+                "else:",
+                "    handle_not_found()             # runs if NO break"
+              ].join("\n"),
+              note: "Use `is` only for None/True/False (small ints -5..256 are interned). while...else works the same way.",
+              tags: ["gotcha", "pitfall", "is", "equality", "identity", "chain", "compare", "for", "while", "else", "break"]
+            },
+            {
+              code: [
+                "try:",
+                "    res = risky()",
+                "except (ValueError, KeyError) as e:",
+                "    handle(e)",
+                "else:",
+                "    on_success()                   # only if no error",
+                "finally:",
+                "    cleanup()                      # always runs",
+                "",
+                "sum(x * x for x in arr)            # O(1) gen expr",
+                "sum([x * x for x in arr])          # O(n) temp list"
+              ].join("\n"),
+              note: "Prefer generator expressions over list comprehensions inside sum/any/all/min/max to save O(n) memory.",
+              tags: ["try", "except", "else", "finally", "exception", "generator", "comprehension", "memory", "gotcha"]
+            }
+          ]
+        }
+      ];
+
+      // =======================================================================
+      // 2. SINGLE-PASS HTML-SAFE PYTHON SYNTAX HIGHLIGHTER
+      // =======================================================================
+      const PY_KW = new Set([
+        "and","as","assert","async","await","break","case","class","continue","def","del",
+        "elif","else","except","False","finally","for","from","global","if","import",
+        "in","is","lambda","match","None","nonlocal","not","or","pass","raise","return",
+        "True","try","while","with","yield"
+      ]);
+
+      const PY_BI = new Set([
+        "len","range","enumerate","zip","int","float","str","list","dict","set",
+        "frozenset","tuple","bool","print","input","open","sum","min","max","any",
+        "all","sorted","reversed","map","filter","ord","chr","divmod","abs","pow",
+        "round","ValueError","KeyError","Path","Request","urlopen","urlencode",
+        "Counter","defaultdict","deque"
+      ]);
+
+      function escapeHtml(s) {
+        return s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Single-pass tokenizer: operates on raw text, escapes every token cleanly
+      const PY_TOKEN_RE = /(#[^\n]*)|([rfbuRFBU]?"(?:\\.|[^"\\])*"|[rfbuRFBU]?'(?:\\.|[^'\\])*')|(@[A-Za-z_]\w*)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)/g;
+
+      function highlightPython(rawCode) {
+        let out = "";
+        let lastIdx = 0;
+        PY_TOKEN_RE.lastIndex = 0;
+        let m;
+        while ((m = PY_TOKEN_RE.exec(rawCode)) !== null) {
+          if (m.index > lastIdx) {
+            out += escapeHtml(rawCode.slice(lastIdx, m.index));
+          }
+          const tok = m[0];
+          const esc = escapeHtml(tok);
+          if (m[1]) {
+            out += '<span class="tok-cmt">' + esc + "</span>";
+          } else if (m[2]) {
+            out += '<span class="tok-str">' + esc + "</span>";
+          } else if (m[3]) {
+            out += '<span class="tok-dec">' + esc + "</span>";
+          } else if (m[4]) {
+            out += '<span class="tok-num">' + esc + "</span>";
+          } else if (m[5]) {
+            if (PY_KW.has(tok)) {
+              out += '<span class="tok-kw">' + esc + "</span>";
+            } else if (PY_BI.has(tok)) {
+              out += '<span class="tok-bi">' + esc + "</span>";
+            } else {
+              out += esc;
+            }
+          } else {
+            out += esc;
+          }
+          lastIdx = PY_TOKEN_RE.lastIndex;
+        }
+        if (lastIdx < rawCode.length) {
+          out += escapeHtml(rawCode.slice(lastIdx));
+        }
+        return out;
+      }
+
+      function highlightText(text, tokens) {
+        const safe = escapeHtml(text);
+        if (!tokens || tokens.length === 0) return safe;
+        const escaped = tokens
+          .filter(function (t) { return t.length >= 2; })
+          .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+        if (escaped.length === 0) return safe;
+        const re = new RegExp("(" + escaped.join("|") + ")", "gi");
+        return safe.replace(re, '<mark class="hl">$1</mark>');
+      }
+
+      // =======================================================================
+      // 3. FUZZY SEARCH ENGINE (Exact, Prefix, Substring, Typo, Subsequence)
+      // =======================================================================
+      function isSubsequence(needle, haystack) {
+        let i = 0, j = 0;
+        while (i < needle.length && j < haystack.length) {
+          if (needle[i] === haystack[j]) i++;
+          j++;
+        }
+        return i === needle.length;
+      }
+
+      function editDistance1(a, b) {
+        if (Math.abs(a.length - b.length) > 1) return false;
+        let i = 0, j = 0, edits = 0;
+        while (i < a.length && j < b.length) {
+          if (a[i] === b[j]) {
+            i++; j++;
+          } else {
+            edits++;
+            if (edits > 1) return false;
+            if (a.length > b.length) i++;
+            else if (b.length > a.length) j++;
+            else { i++; j++; }
+          }
+        }
+        if (i < a.length || j < b.length) edits++;
+        return edits <= 1;
+      }
+
+      function scoreToken(tok, word) {
+        if (word === tok) return 100;
+        if (word.indexOf(tok) === 0) return 85;
+        if (word.indexOf(tok) !== -1) return 70;
+        if (tok.length >= 3 && editDistance1(tok, word)) return 55;
+        if (tok.length >= 3 && isSubsequence(tok, word)) return 40;
+        return 0;
+      }
+
+      function scoreItem(item, section, query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return { match: true, score: 1, aliases: [] };
+
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const codeLow = item.code.toLowerCase();
+        const noteLow = item.note.toLowerCase();
+        const titleLow = section.title.toLowerCase();
+        const tagsLow = item.tags.map(function (t) { return t.toLowerCase(); });
+
+        const words = tagsLow
+          .concat(codeLow.split(/[^a-z0-9_]+/).filter(Boolean))
+          .concat(noteLow.split(/[^a-z0-9_]+/).filter(Boolean))
+          .concat(titleLow.split(/[^a-z0-9_]+/).filter(Boolean));
+
+        let total = 0;
+        const aliases = [];
+
+        // Multi-word phrase check against tags (e.g. "read file", "priority queue")
+        for (let t = 0; t < tagsLow.length; t++) {
+          const tag = tagsLow[t];
+          if (tag.indexOf(q) !== -1 || (tag.indexOf(" ") !== -1 && q.indexOf(tag) !== -1)) {
+            total += 120;
+            if (codeLow.indexOf(tag) === -1 && noteLow.indexOf(tag) === -1 && aliases.indexOf(tag) === -1) {
+              aliases.push(tag);
+            }
+          }
+        }
+
+        // Every token must match (AND semantics)
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          let best = 0;
+          let hitAlias = null;
+
+          if (codeLow.indexOf(tok) !== -1) best = Math.max(best, 90);
+          if (noteLow.indexOf(tok) !== -1) best = Math.max(best, 80);
+          if (titleLow.indexOf(tok) !== -1) best = Math.max(best, 60);
+
+          for (let j = 0; j < tagsLow.length; j++) {
+            const s = scoreToken(tok, tagsLow[j]);
+            if (s > best) {
+              best = s;
+              hitAlias = tagsLow[j];
+            }
+          }
+
+          if (best === 0) {
+            for (let k = 0; k < words.length; k++) {
+              const s = scoreToken(tok, words[k]);
+              if (s > best) best = s;
+            }
+          }
+
+          if (best === 0) return { match: false, score: 0, aliases: [] };
+          total += best;
+          if (hitAlias && codeLow.indexOf(tok) === -1 && noteLow.indexOf(tok) === -1 && aliases.indexOf(hitAlias) === -1) {
+            aliases.push(hitAlias);
+          }
+        }
+
+        return { match: true, score: total, aliases: aliases };
+      }
+
+      // =======================================================================
+      // 4. CLIPBOARD & TOAST
+      // =======================================================================
+      function showToast(msg) {
+        const wrap = document.getElementById("toastWrap");
+        wrap.innerHTML = "";
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+      }
+
+      function copyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Copied!");
+        } catch (err) {
+          showToast("Copy failed");
+        }
+      }
+
+      // =======================================================================
+      // 5. STATE & RENDERING
+      // =======================================================================
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      const totalSnippets = SECTIONS.reduce(function (acc, s) { return acc + s.items.length; }, 0);
+      const gridEl = document.getElementById("grid");
+      const emptyEl = document.getElementById("emptyState");
+      const matchCountEl = document.getElementById("matchCount");
+      const catBarEl = document.getElementById("catBar");
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const slashHint = document.getElementById("slashHint");
+      const resetBtn = document.getElementById("resetBtn");
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      function renderCategories() {
+        catBarEl.innerHTML = CATEGORIES.map(function (c) {
+          const cls = c.id === activeCategory ? "cat-pill active" : "cat-pill";
+          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '">' + escapeHtml(c.label) + "</button>";
+        }).join("");
+
+        const btns = catBarEl.querySelectorAll("[data-cat]");
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            activeCategory = this.getAttribute("data-cat");
+            renderCategories();
+            renderGrid();
+          });
+        }
+      }
+
+      function renderGrid() {
+        const q = searchQuery.trim();
+        const qTokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+        clearBtn.style.display = q ? "inline-block" : "none";
+        slashHint.style.display = q ? "none" : "inline-block";
+
+        let matchedCount = 0;
+        const cardsHtml = [];
+
+        for (let s = 0; s < SECTIONS.length; s++) {
+          const sec = SECTIONS[s];
+          if (activeCategory !== "all" && sec.category !== activeCategory) continue;
+
+          const matchedItems = [];
+          for (let i = 0; i < sec.items.length; i++) {
+            const item = sec.items[i];
+            const res = scoreItem(item, sec, q);
+            if (res.match) {
+              matchedItems.push({ item: item, score: res.score, aliases: res.aliases });
+            }
+          }
+
+          if (matchedItems.length === 0) continue;
+          if (q) {
+            matchedItems.sort(function (a, b) { return b.score - a.score; });
+          }
+          matchedCount += matchedItems.length;
+
+          const rowsHtml = matchedItems.map(function (entry) {
+            const codeHtml = highlightPython(entry.item.code);
+            const noteHtml = highlightText(entry.item.note, qTokens);
+            let aliasHtml = "";
+            if (q && entry.aliases.length > 0) {
+              aliasHtml = '<div class="alias-list">' + entry.aliases.slice(0, 3).map(function (a) {
+                return '<span class="alias-tag">&approx; ' + escapeHtml(a) + "</span>";
+              }).join("") + "</div>";
+            }
+            return (
+              '<div class="row">' +
+                '<div class="code-box" data-copy="' + encodeURIComponent(entry.item.code) + '" title="Click to copy">' +
+                  "<pre><code>" + codeHtml + "</code></pre>" +
+                  '<span class="copy-hint">copy</span>' +
+                "</div>" +
+                '<p class="note">' + noteHtml + "</p>" +
+                aliasHtml +
+              "</div>"
+            );
+          }).join("");
+
+          cardsHtml.push(
+            '<section class="card" style="border-top-color:' + sec.accent + ';">' +
+              '<div class="card-hdr">' +
+                '<h2 class="card-title">' + escapeHtml(sec.title) + "</h2>" +
+                '<span class="card-badge">' + escapeHtml(sec.badge) + "</span>" +
+              "</div>" +
+              "<div>" + rowsHtml + "</div>" +
+            "</section>"
+          );
+        }
+
+        gridEl.innerHTML = cardsHtml.join("");
+        matchCountEl.textContent = matchedCount + " / " + totalSnippets;
+
+        const isEmpty = matchedCount === 0;
+        emptyEl.style.display = isEmpty ? "block" : "none";
+        gridEl.style.display = isEmpty ? "none" : "block";
+
+        const copyBoxes = gridEl.querySelectorAll("[data-copy]");
+        for (let i = 0; i < copyBoxes.length; i++) {
+          copyBoxes[i].addEventListener("click", function () {
+            copyText(decodeURIComponent(this.getAttribute("data-copy")));
+          });
+        }
+      }
+
+      // =======================================================================
+      // 6. EVENTS & INITIALIZATION
+      // =======================================================================
+      searchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        renderGrid();
+      });
+
+      function clearSearch() {
+        searchQuery = "";
+        searchInput.value = "";
+        renderGrid();
+      }
+
+      clearBtn.addEventListener("click", function () {
+        clearSearch();
+        searchInput.focus();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        activeCategory = "all";
+        clearSearch();
+        renderCategories();
+        renderGrid();
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === "Escape") {
+          if (searchQuery) {
+            clearSearch();
+          } else if (document.activeElement === searchInput) {
+            searchInput.blur();
+          }
+        }
+      });
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem("py3ref-theme", theme); } catch (_) {}
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // Boot immediately
+      try {
+        let saved = "dark";
+        try {
+          const s = localStorage.getItem("py3ref-theme");
+          if (s === "light" || s === "dark") saved = s;
+        } catch (_) {}
+        applyTheme(saved);
+        renderCategories();
+        renderGrid();
+      } catch (err) {
+        gridEl.innerHTML = '<div style="padding:20px;color:#f43f5e;font-family:monospace;">Render error: ' + escapeHtml(String(err)) + "</div>";
+      }
+    })();
+  </script>
 </body>
 </html>
